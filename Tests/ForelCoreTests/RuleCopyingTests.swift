@@ -78,7 +78,7 @@ import Testing
     @Test func freeRestrictionsAndFailuresNeverLeavePartialCopies() throws {
         let dir = TempDir()
         let db = try Database(path: ":memory:")
-        let folders = (0..<3).map { WatchedFolder(path: dir.dir("Folder\($0)")) }
+        let folders = (0..<4).map { WatchedFolder(path: dir.dir("Folder\($0)")) }
         for folder in folders { try db.insertFolder(folder) }
         let normal = makeRule(folderId: folders[0].id, name: "Normal")
         var paid = makeRule(folderId: folders[0].id, name: "Media import")
@@ -87,9 +87,9 @@ import Testing
         try db.insertRule(paid)
         let selection: Set<String> = [normal.id, paid.id]
 
-        #expect(throws: FreePlanError.proFolder) {
-            try db.copyRules([normal.id], fromFolderID: folders[0].id, toFolderID: folders[2].id, isPro: false)
-        }
+        // Any watched folder is a valid destination in Free, not only the first ones.
+        let copied = try db.copyRules([normal.id], fromFolderID: folders[0].id, toFolderID: folders[3].id, isPro: false)
+        #expect(try db.listRules(folderId: folders[3].id) == copied)
         #expect(throws: FreePlanError.feature(.libraryImports)) {
             try db.copyRules(selection, fromFolderID: folders[0].id, toFolderID: folders[1].id, isPro: false)
         }
@@ -109,11 +109,11 @@ import Testing
         #expect(try db.listRules(folderId: folders[1].id).isEmpty)
         #expect(try db.listRules(folderId: folders[2].id).isEmpty)
 
-        // Pro can copy enabled premium rules, including to the third folder.
+        // Pro can copy enabled premium rules.
         let proCopies = try db.copyRules(selection, fromFolderID: folders[0].id, toFolderID: folders[2].id, isPro: true)
         #expect(proCopies.count == 2)
         #expect(proCopies.allSatisfy { $0.enabled })
-        // Free may recover ordinary rules from a folder retained after Pro.
+        // Free may copy ordinary rules from any folder.
         let recovered = try db.copyRules([proCopies[0].id], fromFolderID: folders[2].id, toFolderID: folders[1].id, isPro: false)
         #expect(recovered.first?.name == normal.name)
         paid.enabled = false

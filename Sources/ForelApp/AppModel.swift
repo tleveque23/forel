@@ -85,18 +85,12 @@ final class AppModel: ObservableObject {
     @Published private var ruleExpansionPreferences = RuleExpansionPreferences()
     @Published private(set) var licenseAccessIsLimited = true
     var isPro: Bool { !licenseAccessIsLimited }
-    var canAddFolder: Bool { FreePlan.canAddFolder(count: folders.count, isPro: isPro) }
-    var canAddRule: Bool { selectedFolderId != nil && selectedFolderIsAllowed }
+    var canAddRule: Bool { selectedFolderId != nil }
     var monthlyFileUsage: MonthlyFileUsage? {
         monthlyUsage.monthlyFileUsage()
     }
-    var selectedFolderIsAllowed: Bool {
-        guard let selectedFolderId else { return false }
-        return FreePlan.allows(folderID: selectedFolderId, folders: folders, isPro: isPro)
-    }
     var planNotice: String? {
         guard !isPro, selectedFolderId != nil else { return nil }
-        if !selectedFolderIsAllowed { return L10n.string("app_folder_kept_pro_free") }
         if monthlyFileUsage?.isExhausted == true {
             return FreePlanError.monthlyFileLimit.localizedDescription
         }
@@ -474,7 +468,7 @@ final class AppModel: ObservableObject {
 
     private func refreshWatching() {
         let paths = Set(folders.filter {
-            isWatchingAllowed && $0.enabled && FreePlan.allows(folderID: $0.id, folders: folders, isPro: isPro)
+            isWatchingAllowed && $0.enabled
         }.map(\.path))
         for path in registeredWatchPaths.subtracting(paths) { coordinator.remove(path) }
         for path in paths.subtracting(registeredWatchPaths) { coordinator.add(path) }
@@ -494,13 +488,9 @@ final class AppModel: ObservableObject {
             return
         }
 
-        guard canAddFolder else {
-            proUpgrade = .folders
-            return
-        }
         let folder = WatchedFolder(path: normalizedPath)
         do {
-            try db.withLock { db in try db.insertFolder(folder, isPro: isPro) }
+            try db.withLock { db in try db.insertFolder(folder) }
             reloadFolders()
         } catch {
             showError(error)
@@ -563,10 +553,6 @@ final class AppModel: ObservableObject {
     }
 
     func toggleFolder(_ folder: WatchedFolder, enabled: Bool) {
-        if enabled, !FreePlan.allows(folderID: folder.id, folders: folders, isPro: isPro) {
-            proUpgrade = .folders
-            return
-        }
         db.withLock { db in try? db.toggleFolder(folder.id, enabled: enabled) }
         reloadFolders()
     }
@@ -626,11 +612,6 @@ final class AppModel: ObservableObject {
             proUpgrade = .feature(feature)
             return false
         }
-        let exists = rules.contains { $0.id == rule.id }
-        if !exists, !canAddRule {
-            proUpgrade = .folders
-            return false
-        }
         do {
             try db.withLock { db in
                 let existing = try db.listRules(folderId: rule.folderId)
@@ -660,12 +641,6 @@ final class AppModel: ObservableObject {
     }
 
     func toggleRule(_ rule: Rule, enabled: Bool) {
-        if enabled, !isPro {
-            guard FreePlan.allows(folderID: rule.folderId, folders: folders, isPro: false) else {
-                proUpgrade = .folders
-                return
-            }
-        }
         if enabled, !isPro, let feature = FreePlan.requiredFeature(for: rule) {
             proUpgrade = .feature(feature)
             return

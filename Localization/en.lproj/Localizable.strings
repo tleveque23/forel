@@ -7,7 +7,6 @@
 "activity" = "Activity";
 "activity_history" = "Activity history";
 "pro" = "Pro";
-"reorder_folders_activate_pro" = "Reorder folders or activate Pro to use this folder.";
 "show_in_finder" = "Show in Finder";
 "discover_pro" = "Discover Pro";
 "save" = "Save";
@@ -104,7 +103,6 @@
 "rule_list_pick_folder_left_see" = "Pick a folder on the left to see its rules.";
 "rule_list_no_rules_yet" = "No rules yet";
 "rule_list_create_rule_automate_files" = "Create a rule to automate files in this folder.";
-"rule_list_reorder_folders_activate_pro" = "Reorder folders or activate Pro to add rules in this folder.";
 "rule_list_runs_30d_one" = "%@ run (30d)";
 "rule_list_runs_30d_other" = "%@ runs (30d)";
 "rule_list_last_30_days_successful" = "Last 30 days: %@ successful, %@ failed";
@@ -569,8 +567,6 @@
 "copy_rules_choose_another_watched_folder" = "Choose another watched folder";
 "copy_rules_add_another_watched_folder" = "Add another watched folder to copy rules to it.";
 "copy_rules_choose_a_folder" = "Choose a folder";
-"copy_rules_pro" = "%@ — Pro";
-"copy_rules_reorder_watched_folders_activate" = "Reorder your watched folders or activate Pro to use these destinations.";
 "copy_rules_copies_independent_keep_their" = "Copies are independent and keep their conditions, actions, and enabled state. Action destinations stay unchanged.";
 "copy_rules_copy" = "Copy";
 "copy_rules_select_least_one_rule" = "Select at least one rule to copy.";
@@ -697,7 +693,6 @@
 // Notifications and alerts
 "app_move_forel_applications_first" = "Move Forel to Applications first";
 "app_forel_running_installer_disk" = "Forel is running from the installer disk image. Drag Forel into your Applications folder, then open it from there.";
-"app_folder_kept_pro_free" = "This folder is kept for Pro. Free supports the first 2 watched folders; reorder folders or activate Pro to use it.";
 "app_could_process_file" = "Could not process this file";
 "app_folder_already_watched" = "Folder already watched";
 "app_already_watched_folders" = "\"%@\" is already in your watched folders.";
@@ -734,8 +729,6 @@
 "free_plan_media_library_imports" = "Media library imports";
 "free_plan_organize_scanned_pdfs_images" = "Organize scanned PDFs and images by the text they contain. Recognition runs locally on your Mac.";
 "free_plan_import_matching_files_directly" = "Import matching files directly into Photos, Music, and TV.";
-"free_plan_two_folders_limit" = "Forel Free supports 2 watched folders. Remove a folder or activate Pro to add another.";
-"free_plan_folder_outside_free_allowance" = "This folder is outside the Free allowance. Reorder folders or activate Pro to add rules.";
 "free_plan_forel_free_reached_limit" = "Forel Free has reached its limit of 300 processed files this month. Processing resumes next month, or activate Pro for unlimited files. Your remaining files stay in place.";
 "free_plan_requires_forel_pro_rule" = "%@ requires Forel Pro. This rule is kept but cannot run in Free.";
 
@@ -744,15 +737,12 @@
 "usage_renews_dry_run_count" = "Renews %@. Dry Run does not count. Discover Pro for unlimited processing.";
 
 // Forel Pro
-"pro_automate_more_folders" = "Automate more folders";
 "pro_keep_processing_with_pro" = "Keep processing with Pro";
-"pro_free_includes_2_watched" = "Free includes 2 watched folders. With Pro, organize your projects, invoices, and downloads with unlimited folders.";
 "pro_free_includes_300_processed" = "Free includes 300 processed files per calendar month, shared across all folders. Activate Pro for unlimited processing, or resume next month. Dry Run remains available and your remaining files stay in place.";
 "pro_free_stays_free_pro" = "Free stays free. Pro is a paid license, with no trial.";
 "pro_continue_in_free" = "Continue in Free";
 "pro_activate_a_license" = "Activate a license";
 "pro_view_pricing_buy_pro" = "View pricing & buy Pro";
-"pro_unlimited_watched_folders" = "Unlimited watched folders";
 "pro_unlimited_files_processed" = "Unlimited files processed";
 "pro_ocr_images_scanned_pdfs" = "OCR for images and scanned PDFs";
 "pro_photos_music_tv_imports" = "Photos, Music, and TV imports";
@@ -768,8 +758,8 @@
 "license_buy_forel_pro" = "Buy Forel Pro";
 "license_activate" = "Activate";
 "license_are_you_sure" = "Are you sure ?";
-"license_unlimited_folders_files_ocr" = "Unlimited folders and files, with OCR and media imports.";
-"license_free_forever_2_watched" = "Free forever: 2 watched folders and 300 processed files per month, with unlimited rules and actions. No trial.";
+"license_unlimited_files_ocr" = "Unlimited processed files, with OCR and media imports.";
+"license_free_forever_summary" = "Free forever: unlimited watched folders, rules, and actions, with 300 processed files per month. No trial.";
 
 // License errors
 "license_error_activate_pro_license_again" = "Activate your Pro license again in License settings to allow access to its saved Keychain record.";

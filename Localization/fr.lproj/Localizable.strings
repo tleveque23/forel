@@ -7,7 +7,6 @@
 "activity" = "Activité";
 "activity_history" = "Historique d’activité";
 "pro" = "Pro";
-"reorder_folders_activate_pro" = "Réordonnez les dossiers ou activez Pro pour utiliser ce dossier.";
 "show_in_finder" = "Afficher dans le Finder";
 "discover_pro" = "Découvrir Pro";
 "save" = "Enregistrer";
@@ -104,7 +103,6 @@
 "rule_list_pick_folder_left_see" = "Choisissez un dossier à gauche pour voir ses règles.";
 "rule_list_no_rules_yet" = "Aucune règle pour l’instant";
 "rule_list_create_rule_automate_files" = "Créez une règle pour automatiser les fichiers de ce dossier.";
-"rule_list_reorder_folders_activate_pro" = "Réordonnez les dossiers ou activez Pro pour ajouter des règles dans ce dossier.";
 "rule_list_runs_30d_one" = "%@ exécution (30 j)";
 "rule_list_runs_30d_other" = "%@ exécutions (30 j)";
 "rule_list_last_30_days_successful" = "30 derniers jours : %@ réussies, %@ en échec";
@@ -569,8 +567,6 @@
 "copy_rules_choose_another_watched_folder" = "Choisissez un autre dossier surveillé";
 "copy_rules_add_another_watched_folder" = "Ajoutez un autre dossier surveillé pour y copier des règles.";
 "copy_rules_choose_a_folder" = "Choisir un dossier";
-"copy_rules_pro" = "%@ — Pro";
-"copy_rules_reorder_watched_folders_activate" = "Réordonnez vos dossiers surveillés ou activez Pro pour utiliser ces destinations.";
 "copy_rules_copies_independent_keep_their" = "Les copies sont indépendantes et conservent leurs conditions, leurs actions et leur état d’activation. Les destinations des actions restent inchangées.";
 "copy_rules_copy" = "Copier";
 "copy_rules_select_least_one_rule" = "Sélectionnez au moins une règle à copier.";
@@ -697,7 +693,6 @@
 // Notifications and alerts
 "app_move_forel_applications_first" = "Placez d’abord Forel dans Applications";
 "app_forel_running_installer_disk" = "Forel s’exécute depuis l’image disque d’installation. Faites glisser Forel dans votre dossier Applications, puis ouvrez-le depuis cet emplacement.";
-"app_folder_kept_pro_free" = "Ce dossier est réservé à Pro. Free prend en charge les 2 premiers dossiers surveillés ; réordonnez les dossiers ou activez Pro pour l’utiliser.";
 "app_could_process_file" = "Impossible de traiter ce fichier";
 "app_folder_already_watched" = "Dossier déjà surveillé";
 "app_already_watched_folders" = "« %@ » fait déjà partie de vos dossiers surveillés.";
@@ -734,8 +729,6 @@
 "free_plan_media_library_imports" = "Imports dans les bibliothèques multimédias";
 "free_plan_organize_scanned_pdfs_images" = "Organisez les PDF numérisés et les images selon le texte qu’ils contiennent. La reconnaissance s’effectue localement sur votre Mac.";
 "free_plan_import_matching_files_directly" = "Importez les fichiers correspondants directement dans Photos, Musique et TV.";
-"free_plan_two_folders_limit" = "Forel Free prend en charge 2 dossiers surveillés. Retirez un dossier ou activez Pro pour en ajouter un autre.";
-"free_plan_folder_outside_free_allowance" = "Ce dossier dépasse ce que permet Free. Réordonnez les dossiers ou activez Pro pour ajouter des règles.";
 "free_plan_forel_free_reached_limit" = "Forel Free a atteint sa limite de 300 fichiers traités ce mois-ci. Le traitement reprendra le mois prochain, ou activez Pro pour un nombre illimité de fichiers. Vos fichiers restants ne bougent pas.";
 "free_plan_requires_forel_pro_rule" = "%@ nécessite Forel Pro. Cette règle est conservée mais ne peut pas s’exécuter avec Free.";
 
@@ -744,15 +737,12 @@
 "usage_renews_dry_run_count" = "Renouvellement le %@. La simulation n’est pas comptée. Découvrez Pro pour un traitement illimité.";
 
 // Forel Pro
-"pro_automate_more_folders" = "Automatisez plus de dossiers";
 "pro_keep_processing_with_pro" = "Continuez le traitement avec Pro";
-"pro_free_includes_2_watched" = "Free comprend 2 dossiers surveillés. Avec Pro, organisez vos projets, factures et téléchargements avec un nombre illimité de dossiers.";
 "pro_free_includes_300_processed" = "Free comprend 300 fichiers traités par mois civil, partagés entre tous les dossiers. Activez Pro pour un traitement illimité, ou reprenez le mois prochain. La simulation reste disponible et vos fichiers restants ne bougent pas.";
 "pro_free_stays_free_pro" = "Free reste gratuit. Pro est une licence payante, sans période d’essai.";
 "pro_continue_in_free" = "Continuer avec Free";
 "pro_activate_a_license" = "Activer une licence";
 "pro_view_pricing_buy_pro" = "Voir les tarifs et acheter Pro";
-"pro_unlimited_watched_folders" = "Dossiers surveillés illimités";
 "pro_unlimited_files_processed" = "Fichiers traités illimités";
 "pro_ocr_images_scanned_pdfs" = "OCR des images et des PDF numérisés";
 "pro_photos_music_tv_imports" = "Imports dans Photos, Musique et TV";
@@ -768,8 +758,8 @@
 "license_buy_forel_pro" = "Acheter Forel Pro";
 "license_activate" = "Activer";
 "license_are_you_sure" = "Êtes-vous sûr ?";
-"license_unlimited_folders_files_ocr" = "Dossiers et fichiers illimités, avec OCR et imports multimédias.";
-"license_free_forever_2_watched" = "Gratuit pour toujours : 2 dossiers surveillés et 300 fichiers traités par mois, avec règles et actions illimitées. Sans période d’essai.";
+"license_unlimited_files_ocr" = "Fichiers traités illimités, avec OCR et imports multimédias.";
+"license_free_forever_summary" = "Gratuit pour toujours : dossiers surveillés, règles et actions illimités, avec 300 fichiers traités par mois. Sans période d’essai.";
 
 // License errors
 "license_error_activate_pro_license_again" = "Activez de nouveau votre licence Pro dans les réglages Licence pour autoriser l’accès à son enregistrement dans le trousseau.";

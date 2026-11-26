@@ -47,7 +47,7 @@ struct ContentView: View {
             }
             .overlay(alignment: .bottomTrailing) {
                 if !model.isPro, model.editingRule == nil {
-                    Button(L10n.string("discover_pro")) { model.proUpgrade = .folders }
+                    Button(L10n.string("discover_pro")) { model.proUpgrade = .overview }
                         .buttonStyle(.link)
                         .padding(16)
                 }

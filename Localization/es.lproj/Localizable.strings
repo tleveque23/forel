@@ -7,7 +7,6 @@
 "activity" = "Actividad";
 "activity_history" = "Historial de actividad";
 "pro" = "Pro";
-"reorder_folders_activate_pro" = "Reordena las carpetas o activa Pro para usar esta carpeta.";
 "show_in_finder" = "Mostrar en el Finder";
 "discover_pro" = "Descubrir Pro";
 "save" = "Guardar";
@@ -104,7 +103,6 @@
 "rule_list_pick_folder_left_see" = "Elige una carpeta a la izquierda para ver sus reglas.";
 "rule_list_no_rules_yet" = "Aún no hay reglas";
 "rule_list_create_rule_automate_files" = "Crea una regla para automatizar los archivos de esta carpeta.";
-"rule_list_reorder_folders_activate_pro" = "Reordena las carpetas o activa Pro para añadir reglas en esta carpeta.";
 "rule_list_runs_30d_one" = "%@ ejecución (30 d)";
 "rule_list_runs_30d_other" = "%@ ejecuciones (30 d)";
 "rule_list_last_30_days_successful" = "Últimos 30 días: %@ correctas, %@ fallidas";
@@ -569,8 +567,6 @@
 "copy_rules_choose_another_watched_folder" = "Elige otra carpeta vigilada";
 "copy_rules_add_another_watched_folder" = "Añade otra carpeta vigilada para copiar reglas en ella.";
 "copy_rules_choose_a_folder" = "Elegir una carpeta";
-"copy_rules_pro" = "%@ — Pro";
-"copy_rules_reorder_watched_folders_activate" = "Reordena tus carpetas vigiladas o activa Pro para usar estos destinos.";
 "copy_rules_copies_independent_keep_their" = "Las copias son independientes y conservan sus condiciones, acciones y estado de activación. Los destinos de las acciones no cambian.";
 "copy_rules_copy" = "Copiar";
 "copy_rules_select_least_one_rule" = "Selecciona al menos una regla para copiar.";
@@ -697,7 +693,6 @@
 // Notifications and alerts
 "app_move_forel_applications_first" = "Mueve primero Forel a Aplicaciones";
 "app_forel_running_installer_disk" = "Forel se está ejecutando desde la imagen de disco de instalación. Arrastra Forel a tu carpeta Aplicaciones y ábrelo desde allí.";
-"app_folder_kept_pro_free" = "Esta carpeta está reservada para Pro. Free admite las 2 primeras carpetas vigiladas; reordena las carpetas o activa Pro para usarla.";
 "app_could_process_file" = "No se pudo procesar este archivo";
 "app_folder_already_watched" = "La carpeta ya está vigilada";
 "app_already_watched_folders" = "«%@» ya está en tus carpetas vigiladas.";
@@ -734,8 +729,6 @@
 "free_plan_media_library_imports" = "Importaciones a bibliotecas multimedia";
 "free_plan_organize_scanned_pdfs_images" = "Organiza los PDF escaneados y las imágenes según el texto que contienen. El reconocimiento se realiza en tu Mac.";
 "free_plan_import_matching_files_directly" = "Importa los archivos coincidentes directamente en Fotos, Música y TV.";
-"free_plan_two_folders_limit" = "Forel Free admite 2 carpetas vigiladas. Quita una carpeta o activa Pro para añadir otra.";
-"free_plan_folder_outside_free_allowance" = "Esta carpeta supera lo que permite Free. Reordena las carpetas o activa Pro para añadir reglas.";
 "free_plan_forel_free_reached_limit" = "Forel Free ha alcanzado su límite de 300 archivos procesados este mes. El procesamiento se reanudará el mes que viene, o activa Pro para archivos ilimitados. Tus archivos restantes se quedan donde están.";
 "free_plan_requires_forel_pro_rule" = "%@ requiere Forel Pro. Esta regla se conserva, pero no puede ejecutarse en Free.";
 
@@ -744,15 +737,12 @@
 "usage_renews_dry_run_count" = "Se renueva el %@. La simulación no cuenta. Descubre Pro para un procesamiento ilimitado.";
 
 // Forel Pro
-"pro_automate_more_folders" = "Automatiza más carpetas";
 "pro_keep_processing_with_pro" = "Sigue procesando con Pro";
-"pro_free_includes_2_watched" = "Free incluye 2 carpetas vigiladas. Con Pro, organiza tus proyectos, facturas y descargas con carpetas ilimitadas.";
 "pro_free_includes_300_processed" = "Free incluye 300 archivos procesados por mes natural, compartidos entre todas las carpetas. Activa Pro para un procesamiento ilimitado o continúa el mes que viene. La simulación sigue disponible y tus archivos restantes se quedan donde están.";
 "pro_free_stays_free_pro" = "Free sigue siendo gratis. Pro es una licencia de pago, sin periodo de prueba.";
 "pro_continue_in_free" = "Continuar con Free";
 "pro_activate_a_license" = "Activar una licencia";
 "pro_view_pricing_buy_pro" = "Ver precios y comprar Pro";
-"pro_unlimited_watched_folders" = "Carpetas vigiladas ilimitadas";
 "pro_unlimited_files_processed" = "Archivos procesados ilimitados";
 "pro_ocr_images_scanned_pdfs" = "OCR para imágenes y PDF escaneados";
 "pro_photos_music_tv_imports" = "Importaciones a Fotos, Música y TV";
@@ -768,8 +758,8 @@
 "license_buy_forel_pro" = "Comprar Forel Pro";
 "license_activate" = "Activar";
 "license_are_you_sure" = "¿Seguro?";
-"license_unlimited_folders_files_ocr" = "Carpetas y archivos ilimitados, con OCR e importaciones multimedia.";
-"license_free_forever_2_watched" = "Gratis para siempre: 2 carpetas vigiladas y 300 archivos procesados al mes, con reglas y acciones ilimitadas. Sin periodo de prueba.";
+"license_unlimited_files_ocr" = "Archivos procesados ilimitados, con OCR e importaciones multimedia.";
+"license_free_forever_summary" = "Gratis para siempre: carpetas vigiladas, reglas y acciones ilimitadas, con 300 archivos procesados al mes. Sin periodo de prueba.";
 
 // License errors
 "license_error_activate_pro_license_again" = "Vuelve a activar tu licencia Pro en los ajustes de Licencia para permitir el acceso a su registro guardado en el llavero.";

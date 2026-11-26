@@ -111,7 +111,7 @@ struct LicenseSettingsView: View {
     private var statusTitle: String { license.hasAccess ? L10n.string("forel_pro") : L10n.string("forel_free") }
     private var statusSubtitle: String {
         license.hasAccess
-            ? L10n.string("license_unlimited_folders_files_ocr")
-            : L10n.string("license_free_forever_2_watched")
+            ? L10n.string("license_unlimited_files_ocr")
+            : L10n.string("license_free_forever_summary")
     }
 }

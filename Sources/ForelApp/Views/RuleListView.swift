@@ -36,7 +36,7 @@ struct RuleListView: View {
                 CopyRulesSheet(
                     ruleCount: request.ruleIDs.count,
                     sourceFolderID: request.sourceFolderID,
-                    folders: model.folders, isPro: model.isPro,
+                    folders: model.folders,
                     onCopy: { destination in
                         try model.copyRules(request.ruleIDs, fromFolderID: request.sourceFolderID, toFolderID: destination)
                         copyRequest = nil
@@ -59,7 +59,7 @@ struct RuleListView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     Spacer()
                     Button(L10n.string("discover_pro")) {
-                        model.proUpgrade = model.selectedFolderIsAllowed ? .monthlyFiles : .folders
+                        model.proUpgrade = .monthlyFiles
                     }
                         .buttonStyle(.link)
                 }
@@ -98,13 +98,9 @@ struct RuleListView: View {
                 List(selection: $selectedRuleIDs) {
                     ForEach(Array(model.rules.enumerated()), id: \.element.id) { index, rule in
                         VStack(alignment: .leading, spacing: 4) {
-                            if !model.selectedFolderIsAllowed || (!model.isPro && FreePlan.requiredFeature(for: rule) != nil) {
+                            if !model.isPro, let feature = FreePlan.requiredFeature(for: rule) {
                                 Button(L10n.string("rule_list_kept_pro_running")) {
-                                    if let feature = FreePlan.requiredFeature(for: rule) {
-                                        model.proUpgrade = .feature(feature)
-                                    } else {
-                                        model.proUpgrade = .folders
-                                    }
+                                    model.proUpgrade = .feature(feature)
                                 }
                                     .buttonStyle(.link)
                                     .font(.caption)
@@ -213,10 +209,6 @@ struct RuleListView: View {
         HStack(spacing: 8) {
             Button {
                 guard let folderId = model.selectedFolderId else { return }
-                guard model.canAddRule else {
-                    model.proUpgrade = .folders
-                    return
-                }
                 model.editingRule = Rule(folderId: folderId, name: L10n.string("new_rule"))
             } label: {
                 Label(L10n.string("new_rule"), systemImage: "plus")
@@ -238,8 +230,7 @@ struct RuleListView: View {
                 }
             }
             .buttonStyle(SecondaryButtonStyle())
-            .disabled(!model.selectedFolderIsAllowed || model.isRunningNow)
-            .opacity(model.selectedFolderIsAllowed ? 1 : 0.45)
+            .disabled(model.isRunningNow)
 
             Button {
                 model.preview()
@@ -254,8 +245,7 @@ struct RuleListView: View {
                 }
             }
             .buttonStyle(SecondaryButtonStyle())
-            .disabled(!model.selectedFolderIsAllowed || model.isPreviewing)
-            .opacity(model.selectedFolderIsAllowed ? 1 : 0.45)
+            .disabled(model.isPreviewing)
 
             Spacer()
         }
@@ -313,18 +303,12 @@ struct RuleListView: View {
                 Text(L10n.string("rule_list_no_rules_yet"))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(ForelTheme.primaryText)
-                Text(model.canAddRule
-                     ? L10n.string("rule_list_create_rule_automate_files")
-                     : L10n.string("rule_list_reorder_folders_activate_pro"))
+                Text(L10n.string("rule_list_create_rule_automate_files"))
                     .font(.system(size: 11))
                     .foregroundStyle(ForelTheme.secondaryText)
                     .multilineTextAlignment(.center)
                 Button {
                     guard let folderId = model.selectedFolderId else { return }
-                    guard model.canAddRule else {
-                        model.proUpgrade = .folders
-                        return
-                    }
                     model.editingRule = Rule(folderId: folderId, name: L10n.string("new_rule"))
                 } label: {
                     Label(L10n.string("new_rule"), systemImage: "plus")
@@ -386,7 +370,6 @@ private struct RuleCard: View {
                     .toggleStyle(.switch)
                     .tint(ForelTheme.accent)
                     .controlSize(.small)
-                    .disabled(!model.selectedFolderIsAllowed)
 
                 Button(action: onToggleExpanded) {
                     VStack(alignment: .leading, spacing: 3) {
@@ -464,7 +447,7 @@ private struct RuleCard: View {
                     lineWidth: isSelected ? 1.5 : 1
                 )
         )
-        .opacity(rule.enabled && rule.isSupported && model.selectedFolderIsAllowed ? 1 : 0.6)
+        .opacity(rule.enabled && rule.isSupported ? 1 : 0.6)
         .confirmationDialog(deleteTitle, isPresented: $confirmsDelete) {
             Button(L10n.string("rule_list_delete_rule"), role: .destructive) { model.deleteRule(rule) }
             Button(L10n.string("cancel"), role: .cancel) {}
@@ -499,7 +482,7 @@ private struct RuleCard: View {
 
 
     private var enabledBinding: Binding<Bool> {
-        Binding(get: { rule.enabled && model.selectedFolderIsAllowed }, set: { model.toggleRule(rule, enabled: $0) })
+        Binding(get: { rule.enabled }, set: { model.toggleRule(rule, enabled: $0) })
     }
 }
 

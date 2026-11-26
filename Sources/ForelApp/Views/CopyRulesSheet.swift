@@ -5,7 +5,6 @@ struct CopyRulesSheet: View {
     let ruleCount: Int
     let sourceFolderID: String
     let folders: [WatchedFolder]
-    let isPro: Bool
     let onCopy: (String) throws -> Void
     let onCancel: () -> Void
     @State private var destinationFolderID = ""
@@ -15,12 +14,8 @@ struct CopyRulesSheet: View {
         folders.filter { $0.id != sourceFolderID }
     }
 
-    private func isAllowed(_ folder: WatchedFolder) -> Bool {
-        FreePlan.allows(folderID: folder.id, folders: folders, isPro: isPro)
-    }
-
     private var canCopy: Bool {
-        destinations.contains { $0.id == destinationFolderID && isAllowed($0) }
+        destinations.contains { $0.id == destinationFolderID }
     }
 
     var body: some View {
@@ -38,18 +33,10 @@ struct CopyRulesSheet: View {
                 Picker(L10n.string("destination"), selection: $destinationFolderID) {
                     Text(L10n.string("copy_rules_choose_a_folder")).tag("")
                     ForEach(destinations, id: \.id) { folder in
-                        Text(isAllowed(folder) ? folder.path : L10n.string("copy_rules_pro", folder.path))
-                            .tag(folder.id)
-                            .disabled(!isAllowed(folder))
+                        Text(verbatim: folder.path).tag(folder.id)
                     }
                 }
                 .pickerStyle(.menu)
-
-                if !destinations.contains(where: isAllowed) {
-                    Text(L10n.string("copy_rules_reorder_watched_folders_activate"))
-                        .font(.callout)
-                        .foregroundStyle(ForelTheme.secondaryText)
-                }
             }
 
             Text(L10n.string("copy_rules_copies_independent_keep_their"))

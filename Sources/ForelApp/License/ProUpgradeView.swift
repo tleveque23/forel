@@ -3,24 +3,24 @@ import SwiftUI
 import ForelCore
 
 enum ProUpgradeContext: Identifiable {
-    case folders, monthlyFiles, feature(ProFeature)
+    case overview, monthlyFiles, feature(ProFeature)
     var id: String {
         switch self {
-        case .folders: "folders"
+        case .overview: "overview"
         case .monthlyFiles: "monthly-files"
         case .feature(let feature): feature.id
         }
     }
     var title: String {
         switch self {
-        case .folders: L10n.string("pro_automate_more_folders")
+        case .overview: L10n.string("license_automate_more_with_pro")
         case .monthlyFiles: L10n.string("pro_keep_processing_with_pro")
         case .feature(let feature): feature.title
         }
     }
     var message: String {
         switch self {
-        case .folders: L10n.string("pro_free_includes_2_watched")
+        case .overview: L10n.string("license_unlimited_files_ocr")
         case .monthlyFiles: L10n.string("pro_free_includes_300_processed")
         case .feature(let feature): feature.benefit
         }
@@ -72,7 +72,6 @@ struct ProUpgradeView: View {
 struct ProBenefitsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Label(L10n.string("pro_unlimited_watched_folders"), systemImage: "folder.badge.plus")
             Label(L10n.string("pro_unlimited_files_processed"), systemImage: "doc.on.doc")
             Label(L10n.string("pro_ocr_images_scanned_pdfs"), systemImage: "text.viewfinder")
             Label(L10n.string("pro_photos_music_tv_imports"), systemImage: "photo.on.rectangle")

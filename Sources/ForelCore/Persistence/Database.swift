@@ -557,9 +557,6 @@ public final class Database: @unchecked Sendable {
             let folders = try listFolders()
             guard folders.contains(where: { $0.id == fromFolderID }),
                   folders.contains(where: { $0.id == toFolderID }) else { throw RuleCopyError.missingFolder }
-            guard FreePlan.allows(folderID: toFolderID, folders: folders, isPro: isPro) else {
-                throw FreePlanError.proFolder
-            }
             let sources = try listRules(folderId: fromFolderID).filter { ruleIDs.contains($0.id) }
             guard sources.count == ruleIDs.count else { throw RuleCopyError.missingRules }
             for source in sources {

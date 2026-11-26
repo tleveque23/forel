@@ -3,39 +3,21 @@ import Testing
 @testable import ForelCore
 
 @Suite struct FreePlanTests {
-    @Test func persistenceLimitsFoldersButAllowsUnlimitedRulesInFree() throws {
+    @Test func freeAllowsUnlimitedFoldersAndRules() throws {
         let db = try Database(path: ":memory:")
-        let first = WatchedFolder(path: "/tmp/first")
-        try db.insertFolder(first, isPro: false)
-        try db.insertFolder(WatchedFolder(path: "/tmp/second"), isPro: false)
-        #expect(throws: FreePlanError.folderLimit) {
-            try db.insertFolder(WatchedFolder(path: "/tmp/third"), isPro: false)
-        }
+        let folders = (0..<12).map { WatchedFolder(path: "/tmp/folder\($0)", enabled: $0 % 3 != 0, priority: Int64($0)) }
+        for folder in folders { try db.insertFolder(folder) }
+        let last = try #require(folders.last)
         for index in 0..<50 {
-            try db.insertRule(makeRule(folderId: first.id, name: "Disabled \(index)", enabled: false), isPro: false)
+            try db.insertRule(makeRule(folderId: last.id, name: "Rule \(index)", enabled: index % 2 == 0), isPro: false)
         }
-        var edited = try #require(db.listRules(folderId: first.id).first)
+        var edited = try #require(db.listRules(folderId: last.id).first)
         edited.name = "Edited in Free"
         try db.updateRule(edited, isPro: false)
-        #expect(try db.listRules(folderId: first.id).first?.name == "Edited in Free")
-        let third = WatchedFolder(path: "/tmp/third", priority: 3)
-        try db.insertFolder(third, isPro: true)
-        #expect(throws: FreePlanError.proFolder) {
-            try db.insertRule(makeRule(folderId: third.id, name: "Blocked"), isPro: false)
-        }
-        #expect(try db.listFolders().count == 3)
-        #expect(try db.listRules(folderId: first.id).count == 50)
-    }
-    @Test func folderLimitIncludesDisabledEntriesAndProRemovesIt() throws {
-        #expect(FreePlan.canAddFolder(count: 1, isPro: false))
-        #expect(!FreePlan.canAddFolder(count: 2, isPro: false))
-        #expect(FreePlan.canAddFolder(count: 20, isPro: true))
-        let db = try Database(path: ":memory:")
-        try db.insertFolder(WatchedFolder(path: "/tmp/disabled", enabled: false), isPro: false)
-        try db.insertFolder(WatchedFolder(path: "/tmp/enabled"), isPro: false)
-        #expect(throws: FreePlanError.folderLimit) {
-            try db.insertFolder(WatchedFolder(path: "/tmp/third"), isPro: false)
-        }
+        #expect(try db.listFolders().count == 12)
+        #expect(try db.listRules(folderId: last.id).count == 50)
+        #expect(try db.listRules(folderId: last.id).first?.name == "Edited in Free")
+        #expect(try db.executionRules(folderID: last.id, isPro: false).count == 25)
     }
 
     @Test(arguments: [false, true])
@@ -71,32 +53,46 @@ import Testing
         #expect(try db.listRules(folderId: folder.id).last?.enabled == true)
     }
 
-    @Test func thirdFolderIsPreservedButCannotRunInFree() throws {
+    @Test(arguments: [false, true])
+    func everyFolderRunsInBothPlansAcrossPreviewManualRunAndWatcher(isPro: Bool) throws {
         let db = try Database(path: ":memory:")
         let dir = TempDir()
-        let roots = (0..<3).map { dir.dir("Folder\($0)") }
+        let roots = (0..<5).map { dir.dir("Folder\($0)") }
         for (index, path) in roots.enumerated() {
             try db.insertFolder(WatchedFolder(path: path, priority: Int64(index)))
         }
         let folders = try db.listFolders()
-        let folder = folders[2]
-        let file = dir.file("Folder2/input.txt")
-        var rule = makeRule(folderId: folder.id, name: "Rename")
-        rule.actions = [makeAction(.rename, .object(["pattern": .string("renamed.txt")]), position: 0, ruleId: rule.id)]
-        try db.insertRule(rule)
-        #expect(!FreePlan.allows(folderID: folder.id, folders: folders, isPro: false))
-        let allowed = try db.executionRules(folderID: folder.id, isPro: false)
-        #expect(RuleEngine.previewFile(path: file, depth: 0, rules: allowed) == nil)
-        #expect(RuleEngine.run(path: file, depth: 0, rules: allowed, batchId: "free", root: folder.path).1.isEmpty)
-        let watcher = WatcherCoordinator(db: db)
-        watcher.setProAccess(false)
-        watcher.handle(path: file)
-        #expect(try db.listHistory().isEmpty)
-        #expect(FileManager.default.fileExists(atPath: file))
-        watcher.setProAccess(true)
-        watcher.handle(path: file)
-        #expect(try db.listHistory().count == 1)
-        #expect(try db.listFolders().count == 3)
+        let usage = MonthlyFileUsageStore()
+        let watcher = WatcherCoordinator(db: db, monthlyUsage: usage)
+        watcher.setProAccess(isPro)
+        for (index, folder) in folders.enumerated() {
+            var rule = makeRule(folderId: folder.id, name: "Rename \(index)")
+            rule.conditions = [makeCondition(.name, .is, "input.txt", ruleId: rule.id)]
+            rule.actions = [makeAction(.rename, .object(["pattern": .string("renamed.txt")]), position: 0, ruleId: rule.id)]
+            try db.insertRule(rule, isPro: isPro)
+            let allowed = try db.executionRules(folderID: folder.id, isPro: isPro)
+            #expect(allowed.count == 1)
+
+            // Dry Run
+            let file = dir.file("Folder\(index)/input.txt")
+            #expect(RuleEngine.previewFile(path: file, depth: 0, rules: allowed, root: folder.path, isPro: isPro) != nil)
+            #expect(FileManager.default.fileExists(atPath: file))
+
+            // Run Now
+            let manual = try usage.runWithFreePlan(path: file, depth: 0, rules: allowed, batchId: "manual-\(index)",
+                                                   root: folder.path, isPro: isPro)
+            #expect(manual.history.first?.status == .applied)
+            #expect(!FileManager.default.fileExists(atPath: file))
+            try FileManager.default.removeItem(atPath: folder.path + "/renamed.txt")
+
+            // Watcher
+            let watched = dir.file("Folder\(index)/input.txt")
+            watcher.handle(path: watched)
+            #expect(!FileManager.default.fileExists(atPath: watched))
+            #expect(FileManager.default.fileExists(atPath: folder.path + "/renamed.txt"))
+        }
+        #expect(try db.listHistory().count == folders.count)
+        #expect(try db.listHistory().allSatisfy { $0.status == .applied })
     }
 
     @Test(arguments: [ActionKind.importToLibrary])
