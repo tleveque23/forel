@@ -36,15 +36,13 @@ final class StatusBarController: NSObject {
     private var pausedSubscription: AnyCancellable?
     private var updateSubscription: AnyCancellable?
     private var licenseSubscription: AnyCancellable?
-    private var onOpenLicense: (() -> Void)?
 
-    init(model: AppModel, updater: UpdaterManager, license: ForelLicenseManager, onOpenMainWindow: @escaping () -> Void, onOpenLicense: (() -> Void)? = nil) {
+    init(model: AppModel, updater: UpdaterManager, license: ForelLicenseManager, onOpenMainWindow: @escaping () -> Void) {
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         self.model = model
         self.updater = updater
         self.license = license
         self.onOpenMainWindow = onOpenMainWindow
-        self.onOpenLicense = onOpenLicense
         super.init()
 
         if let button = statusItem.button {
@@ -76,17 +74,13 @@ final class StatusBarController: NSObject {
             return
         }
 
-        var panel = QuickPanelView(
+        let panel = QuickPanelView(
             onOpenMainWindow: { [weak self] in
                 self?.popover?.performClose(nil)
                 self?.onOpenMainWindow()
             },
             onQuit: { NSApp.terminate(nil) }
         )
-        panel.onOpenLicense = { [weak self] in
-            self?.popover?.performClose(nil)
-            self?.onOpenLicense?()
-        }
 
         let hostingController = NSHostingController(
             rootView: panel

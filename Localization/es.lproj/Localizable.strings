@@ -627,9 +627,6 @@
 "quick_panel_history" = "Historial";
 "quick_panel_recent_activity" = "Actividad reciente";
 "quick_panel_open_forel" = "Abrir Forel";
-"quick_panel_free" = "Free";
-"quick_panel_manage_your_pro_license" = "Gestionar tu licencia Pro";
-"quick_panel_discover_forel_pro" = "Descubrir Forel Pro";
 
 // Settings
 "settings_appearance" = "Apariencia";

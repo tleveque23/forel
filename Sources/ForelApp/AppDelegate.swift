@@ -32,8 +32,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var statusBarController: StatusBarController?
     private var model: AppModel?
     private var updater: UpdaterManager?
+    /// Licensing is turned off: every feature is unlocked, so no license is
+    /// read from the Keychain or validated online.
     let license = ForelLicenseManager(
-        isEnabled: BuildCapabilities.current.usesDirectLicensing,
+        isEnabled: false,
         productID: ForelLicensing.productID,
         appName: ForelLicensing.appName,
         deviceNameFallback: "This Mac",
@@ -46,7 +48,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         baseURL: ForelLicensing.baseURL
     )
     let settingsNavigation = SettingsNavigation()
-    private var subscriptions = Set<AnyCancellable>()
     /// The window hosting `ContentView`, reported by `ForelMacApp` through
     /// `mainWindowDidAttach`. Tracked explicitly rather than looked up in
     /// `NSApp.windows`, which also holds the menu bar item's own window and
@@ -55,7 +56,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// The main window was asked for before it existed (Forel started as a
     /// login item); bring it forward as soon as SwiftUI has created it.
     private var activatesMainWindowWhenAttached = false
-    private var licenseApplied = false
 
     /// `@NSApplicationDelegateAdaptor` requires a zero-argument initializer;
     /// the app's model/updater are handed in afterward once SwiftUI has
@@ -67,28 +67,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         model.applyDockIconPreference()
         setUpStatusBar()
         showMainWindowOnFirstLaunch()
-        applyLicense()
-    }
-
-    /// Hands the license to the model once, at launch. Not tied to the main
-    /// window: started as a login item, Forel has none until the user opens
-    /// it, and a Pro license must not be treated as Free until then.
-    private func applyLicense() {
-        guard !licenseApplied, let model else { return }
-        licenseApplied = true
-        model.setLicenseAccessLimited(!license.hasAccess)
-        // `dropFirst()` skips the state already accounted for above, so a
-        // fresh subscriber doesn't double-apply the state it was created
-        // with — matching the `hasAccess` snapshot immediately before this.
-        license.$state
-            .removeDuplicates()
-            .dropFirst()
-            .sink { [weak self] state in
-                guard let self else { return }
-                self.model?.setLicenseAccessLimited(state == .free)
-            }
-            .store(in: &subscriptions)
-        license.start()
     }
 
     /// Called whenever `ContentView` lands in a window — at launch, or later
@@ -194,16 +172,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             model: model,
             updater: updater,
             license: license,
-            onOpenMainWindow: { [weak self] in self?.openMainWindow() },
-            onOpenLicense: { [weak self] in self?.prepareLicenseSettings() }
+            onOpenMainWindow: { [weak self] in self?.openMainWindow() }
         )
-    }
-
-    /// Selects the License tab and activates Forel before the quick panel
-    /// opens the Settings scene using SwiftUI's openSettings action.
-    private func prepareLicenseSettings() {
-        settingsNavigation.selectedCategory = .license
-        NSApp.activate(ignoringOtherApps: true)
     }
 
     private func openMainWindow() {

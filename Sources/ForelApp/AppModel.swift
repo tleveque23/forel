@@ -83,8 +83,9 @@ final class AppModel: ObservableObject {
     @Published var previewResult: PreviewResult?
     @Published var proUpgrade: ProUpgradeContext?
     @Published private var ruleExpansionPreferences = RuleExpansionPreferences()
-    @Published private(set) var licenseAccessIsLimited = true
-    var isPro: Bool { !licenseAccessIsLimited }
+    /// Every feature is unlocked for everyone: no folder or file limit, OCR
+    /// and media library imports included. No license is checked.
+    var isPro: Bool { true }
     var canAddRule: Bool { selectedFolderId != nil }
     var monthlyFileUsage: MonthlyFileUsage? {
         monthlyUsage.monthlyFileUsage()
@@ -458,13 +459,6 @@ final class AppModel: ObservableObject {
     }
 
     private var isWatchingAllowed: Bool { !paused }
-
-    func setLicenseAccessLimited(_ limited: Bool) {
-        licenseAccessIsLimited = limited
-        coordinator.setProAccess(!limited)
-        refreshWatching()
-        reloadRules()
-    }
 
     private func refreshWatching() {
         let paths = Set(folders.filter {

@@ -57,7 +57,8 @@ struct SettingsView: View {
 
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 2) {
-            ForEach(SettingsCategory.allCases) { category in
+            // Licensing is turned off, so the License tab is not offered.
+            ForEach(SettingsCategory.allCases.filter { $0 != .license }) { category in
                 SettingsSidebarRow(
                     category: category,
                     isSelected: navigation.selectedCategory == category,
