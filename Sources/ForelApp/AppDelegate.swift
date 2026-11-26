@@ -129,7 +129,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         model?.applyDockIconPreference()
         setUpStatusBar()
-        applyLicense()
     }
 
     /// Opening Forel straight from the mounted installer disk image (before
