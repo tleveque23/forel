@@ -70,7 +70,7 @@ struct CopyRulesSheet: View {
         .frame(width: 520)
         .background(ForelTheme.background)
         .onAppear {
-            destinationFolderID = destinations.first(where: isAllowed)?.id ?? ""
+            destinationFolderID = destinations.first?.id ?? ""
         }
     }
 }

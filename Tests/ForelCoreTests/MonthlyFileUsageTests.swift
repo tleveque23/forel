@@ -327,7 +327,7 @@ import Testing
             db = try Database(path: ":memory:")
             usageStore = MonthlyFileUsageStore(preferences: preferences.defaults)
             folder = WatchedFolder(path: dir.path)
-            try db.insertFolder(folder, isPro: false)
+            try db.insertFolder(folder)
             var rule = makeRule(folderId: folder.id, name: "rename inputs")
             rule.conditions = [makeCondition(.name, .startsWith, "input", ruleId: rule.id)]
             rule.actions = [makeAction(.rename, .object(["pattern": .string("processed-{name}")]), ruleId: rule.id)]
